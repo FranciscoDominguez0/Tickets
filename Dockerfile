@@ -1,9 +1,11 @@
 FROM php:8.2-apache
 
+ENV DEBIAN_FRONTEND=noninteractive
+
 # =========================
-# DEPENDENCIAS
+# DEPENDENCIAS Y PARCHES DEL SO
 # =========================
-RUN apt-get update && apt-get install -y \
+RUN apt-get update && apt-get upgrade -y && apt-get install -y --no-install-recommends \
     git \
     curl \
     libpng-dev \
@@ -64,7 +66,6 @@ RUN echo "ServerTokens Prod" >> /etc/apache2/apache2.conf && \
     echo "<FilesMatch \"^\.\">" >> /etc/apache2/apache2.conf && \
     echo "    Require all denied" >> /etc/apache2/apache2.conf && \
     echo "</FilesMatch>" >> /etc/apache2/apache2.conf
-
 
 # =========================
 # LIMITE CONEXIONES (MPM PREFORK)
