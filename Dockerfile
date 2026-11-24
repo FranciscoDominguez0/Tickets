@@ -13,6 +13,7 @@ RUN apt-get update && apt-get upgrade -y && apt-get install -y --no-install-reco
     libfreetype6-dev \
     libwebp-dev \
     libzip-dev \
+    libgmp-dev \
     zip \
     unzip \
     && rm -rf /var/lib/apt/lists/*
@@ -36,7 +37,9 @@ RUN docker-php-ext-install \
     pdo_mysql \
     gd \
     exif \
-    zip
+    zip \
+    gmp \
+    bcmath
 
 # =========================
 # OPCACHE

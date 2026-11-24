@@ -26,7 +26,8 @@ services:
 
     # Nginx Proxy Manager enruta el tráfico internamente
     depends_on:
-      - db
+      db:
+        condition: service_healthy
 
     volumes:
       # ======================================
@@ -81,6 +82,13 @@ services:
     env_file:
       - .env
 
+    healthcheck:
+      test: ["CMD-SHELL", "mysqladmin ping -h 127.0.0.1 -u root -p$$MYSQL_ROOT_PASSWORD --silent"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+      start_period: 20s
+
     # Solo accesible desde localhost del servidor
     ports:
       - "127.0.0.1:13306:3306"
@@ -111,7 +119,8 @@ services:
       PMA_PASSWORD: ${MYSQL_ROOT_PASSWORD}
 
     depends_on:
-      - db
+      db:
+        condition: service_healthy
 
     networks:
       - internal_net
