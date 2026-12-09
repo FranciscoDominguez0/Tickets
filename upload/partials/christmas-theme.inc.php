@@ -67,12 +67,6 @@ if (!defined('CHRISTMAS_THEME') || !CHRISTMAS_THEME) {
     width: 34px;
     height: 30px;
 }
-
-@media (prefers-reduced-motion: reduce) {
-    #xmas-snow-canvas {
-        display: none;
-    }
-}
 </style>
 <canvas id="xmas-snow-canvas" aria-hidden="true"></canvas>
 <script id="xmas-theme-script">
@@ -98,12 +92,9 @@ if (!defined('CHRISTMAS_THEME') || !CHRISTMAS_THEME) {
         }
     }
 
-    // 2. Nieve sutil en canvas (respetando prefers-reduced-motion y pestaña oculta)
+    // 2. Nieve sutil en canvas (pausa si la pestaña está oculta)
     var canvas = document.getElementById('xmas-snow-canvas');
     if (!canvas || !canvas.getContext) return;
-    if (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
-        return;
-    }
 
     var ctx = canvas.getContext('2d');
     var width = 0;
@@ -141,14 +132,20 @@ if (!defined('CHRISTMAS_THEME') || !CHRISTMAS_THEME) {
         }
     }
 
+    function isDarkSurface() {
+        var b = document.body;
+        return !!(b && (b.classList.contains('dark-mode') || b.classList.contains('agent-login')));
+    }
+
     function draw() {
         if (document.hidden) {
             rafId = null;
             return;
         }
+        var dark = isDarkSurface();
         ctx.clearRect(0, 0, width, height);
-        ctx.shadowColor = 'rgba(100, 116, 139, 0.35)';
-        ctx.shadowBlur = 3;
+        ctx.shadowColor = dark ? 'rgba(15, 23, 42, 0.35)' : 'rgba(51, 65, 85, 0.45)';
+        ctx.shadowBlur = dark ? 3 : 4;
 
         for (var k = 0; k < flakes.length; k++) {
             var f = flakes[k];
@@ -165,7 +162,9 @@ if (!defined('CHRISTMAS_THEME') || !CHRISTMAS_THEME) {
 
             ctx.beginPath();
             ctx.arc(f.x, f.y, f.r, 0, Math.PI * 2);
-            ctx.fillStyle = 'rgba(255, 255, 255, ' + f.alpha.toFixed(2) + ')';
+            ctx.fillStyle = dark
+                ? ('rgba(255, 255, 255, ' + f.alpha.toFixed(2) + ')')
+                : ('rgba(226, 238, 252, ' + Math.min(0.95, f.alpha + 0.15).toFixed(2) + ')');
             ctx.fill();
         }
 
