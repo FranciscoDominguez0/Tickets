@@ -2999,6 +2999,7 @@ if ($blockNewIfSignaturePending) {
             Derechos de autor &copy; <?php echo date('Y'); ?> <?php echo htmlspecialchars(getAppSetting('company.name', 'Vigitec Panama')); ?> - Sistema de Tickets - Todos los derechos reservados.
         </p>
     </footer>
+    <?php @include __DIR__ . '/partials/christmas-theme.inc.php'; ?>
 </body>
 </html>
 

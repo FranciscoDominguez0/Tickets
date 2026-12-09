@@ -13,7 +13,8 @@ if (file_exists($envFile)) {
     $lines = file($envFile, FILE_IGNORE_NEW_LINES | FILE_SKIP_EMPTY_LINES);
     foreach ($lines as $line) {
         $line = trim($line);
-        if (strpos($line, '#') === 0 || strpos($line, '=') === false) continue;
+        if (strpos($line, '#') === 0 || strpos($line, '=') === false)
+            continue;
         list($name, $value) = explode('=', $line, 2);
         $name = trim($name);
         $value = trim(trim($value), '"\'');
@@ -23,11 +24,15 @@ if (file_exists($envFile)) {
     }
 }
 
-function get_env($key, $default = null) {
-    if (isset($_ENV[$key]) && $_ENV[$key] !== '') return $_ENV[$key];
+function get_env($key, $default = null)
+{
+    if (isset($_ENV[$key]) && $_ENV[$key] !== '')
+        return $_ENV[$key];
     $val = getenv($key);
-    if ($val !== false && $val !== '') return $val;
-    if (isset($_SERVER[$key]) && $_SERVER[$key] !== '') return $_SERVER[$key];
+    if ($val !== false && $val !== '')
+        return $val;
+    if (isset($_SERVER[$key]) && $_SERVER[$key] !== '')
+        return $_SERVER[$key];
     return $default;
 }
 
@@ -48,6 +53,9 @@ define('APP_DEBUG', false);
 
 // HIDE_URLS: true = oculta los parámetros de la URL usando un hash (#), false = URLs normales
 define('HIDE_URLS', false);
+
+// CHRISTMAS_THEME: true = nieve sutil y gorrito navideño en el logo | false = diseño normal
+define('CHRISTMAS_THEME', true);
 
 // ── Notificaciones de error: email del admin para alertas de errores críticos
 define('ERROR_NOTIFY_EMAIL', get_env('ERROR_NOTIFY_EMAIL', ''));

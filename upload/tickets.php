@@ -2185,5 +2185,6 @@ if ($r = $stmtC->get_result()->fetch_assoc()) {
         });
     }
     </script>
+    <?php @include __DIR__ . '/partials/christmas-theme.inc.php'; ?>
 </body>
 </html>

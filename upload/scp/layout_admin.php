@@ -1134,5 +1134,6 @@ $isDarkMode = (string)($_SESSION['scp_dark_mode'] ?? '0') === '1';
         });
     }
     </script>
+    <?php @include __DIR__ . '/../partials/christmas-theme.inc.php'; ?>
 </body>
 </html>

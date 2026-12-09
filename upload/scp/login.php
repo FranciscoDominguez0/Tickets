@@ -491,5 +491,6 @@ $bodyStyle = $loginBg !== '' ? ('background-image:url(' . html($loginBg) . ');')
             extractColors(bgUrl);
         })();
     </script>
+    <?php @include __DIR__ . '/../partials/christmas-theme.inc.php'; ?>
 </body>
 </html>

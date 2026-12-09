@@ -3858,6 +3858,7 @@ document.getElementById('approvalModalConfirmBtn').addEventListener('click', fun
 });
 </script>
 
+<?php @include __DIR__ . '/partials/christmas-theme.inc.php'; ?>
 </body>
 </html>
 

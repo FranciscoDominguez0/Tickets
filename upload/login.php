@@ -387,5 +387,6 @@ if ($isPortalDarkModeEnabled) {
             });
         }
     </script>
+    <?php @include __DIR__ . '/partials/christmas-theme.inc.php'; ?>
 </body>
 </html>

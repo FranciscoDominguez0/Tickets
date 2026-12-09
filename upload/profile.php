@@ -845,6 +845,7 @@ if ($_POST) {
             });
         })();
     </script>
+    <?php @include __DIR__ . '/partials/christmas-theme.inc.php'; ?>
 </body>
 </html>
 
