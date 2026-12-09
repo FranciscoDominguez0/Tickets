@@ -795,7 +795,7 @@ body.dark-mode #btn_open_modal.btn-outline-primary:hover {
                         ['dateFromInput', 'dateToInput'].forEach(function (id) {
                             var el = document.getElementById(id);
                             if (el) el.addEventListener('keydown', function (e) {
-                                if (e.key === 'Enter') {
+                                if (e.key === 'Enter' && !e.isComposing && e.keyCode !== 229) {
                                     e.preventDefault();
                                     btn.click();
                                 }
@@ -1134,7 +1134,7 @@ body.dark-mode #btn_open_modal.btn-outline-primary:hover {
             const searchInput = document.getElementById('tickets-search-input');
             if (searchInput) {
                 searchInput.addEventListener('keydown', function(e) {
-                    if (e.key === 'Enter') {
+                    if (e.key === 'Enter' && !e.isComposing && e.keyCode !== 229) {
                         e.preventDefault();
                         loadTickets(1);
                     }
@@ -1165,7 +1165,7 @@ body.dark-mode #btn_open_modal.btn-outline-primary:hover {
 
             function renderTickets(tickets) {
                 const list = document.getElementById('tickets-list');
-                list.innerHTML = '';
+                list.replaceChildren();
                 if (tickets.length === 0) {
                     list.innerHTML = '<div class="p-4 text-center text-muted fw-medium">No hay tickets abiertos disponibles.</div>';
                     return;
@@ -1190,7 +1190,7 @@ body.dark-mode #btn_open_modal.btn-outline-primary:hover {
 
             function renderPagination(current, total) {
                 const ul = document.getElementById('tickets-pagination');
-                ul.innerHTML = '';
+                ul.replaceChildren();
                 if (total <= 1) return;
                 
                 ul.className = 'pagination pagination-sm justify-content-center mb-0 gap-1 modern-pagination';

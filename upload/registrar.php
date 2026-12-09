@@ -152,7 +152,7 @@ if ($_POST) {
     ?>
     <link rel="stylesheet" href="../publico/css/login.css?v=<?php echo (int)(@filemtime(__DIR__ . '/../publico/css/login.css') ?: time()); ?>">
     <link rel="icon" type="image/x-icon" href="../publico/img/favicon.ico">
-    <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
+    <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" integrity="sha384-sHL9NAb7lN7rfvG5lfHpm643Xkcjzp4jFvuavGOndn6pjVqS6ny56CAt3nsEVT4H" crossorigin="anonymous" referrerpolicy="no-referrer" />
     <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
     <style>
         .login-panel { padding: 32px !important; }
@@ -358,6 +358,7 @@ if ($isPortalDarkModeEnabled) {
                                     type="password" 
                                     id="password" 
                                     name="password" 
+                                    autocomplete="new-password"
                                     placeholder="Contraseña"
                                     required
                                 >
@@ -370,6 +371,7 @@ if ($isPortalDarkModeEnabled) {
                                     type="password" 
                                     id="password_confirm" 
                                     name="password_confirm" 
+                                    autocomplete="new-password"
                                     placeholder="Confirmar contraseña"
                                     required
                                 >

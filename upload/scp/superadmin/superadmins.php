@@ -504,12 +504,12 @@ ob_start();
                         </div>
                         <div class="col-md-6">
                             <label class="form-label" id="saPasswordLabel">Contraseña</label>
-                            <input type="password" class="form-control" name="password" id="saPassword">
+                            <input type="password" class="form-control" name="password" id="saPassword" autocomplete="new-password">
                             <div class="form-text" id="saPasswordHelp" style="display:none;">Deja en blanco para mantener la contraseña actual.</div>
                         </div>
                         <div class="col-md-6">
                             <label class="form-label" id="saPasswordConfirmLabel">Confirmar Contraseña</label>
-                            <input type="password" class="form-control" name="password_confirm" id="saPasswordConfirm">
+                            <input type="password" class="form-control" name="password_confirm" id="saPasswordConfirm" autocomplete="new-password">
                             <div class="invalid-feedback" id="saPasswordError">Las contraseñas no coinciden. Por favor, verifica e inténtalo de nuevo.</div>
                         </div>
                         <div class="col-md-12 d-flex align-items-end">

@@ -714,7 +714,7 @@ body.dark-mode .text-muted {
                 if (timeout) clearTimeout(timeout);
                 
                 if (q.length < 2) {
-                    container.innerHTML = ''; // Limpiar si es muy corto
+                    container.replaceChildren(); // Limpiar si es muy corto
                     return;
                 }
 

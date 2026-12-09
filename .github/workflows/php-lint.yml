@@ -1,0 +1,23 @@
+name: PHP lint
+
+on:
+  push:
+  pull_request:
+
+jobs:
+  lint:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Setup PHP
+        uses: shivammathur/setup-php@v2
+        with:
+          php-version: '8.2'
+          extensions: mysqli, gd, zip, curl, openssl
+
+      - name: Validate composer.json
+        run: composer validate --no-check-publish
+
+      - name: Lint all PHP files
+        run: php scripts/lint.php

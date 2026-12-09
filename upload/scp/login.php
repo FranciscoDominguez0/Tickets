@@ -339,6 +339,7 @@ $bodyStyle = $loginBg !== '' ? ('background-image:url(' . html($loginBg) . ');')
                         type="password" 
                         id="password" 
                         name="password" 
+                        autocomplete="current-password"
                         placeholder="Contraseña"
                         required
                         style="padding-right: 30px;"

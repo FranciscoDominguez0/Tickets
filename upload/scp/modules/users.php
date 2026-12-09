@@ -1471,7 +1471,7 @@ $statusBadges = [
                     input.addEventListener('input', function(){
                         var query = (input.value || '').toString().trim();
                         if (query.length < 2) {
-                            suggestions.innerHTML = '';
+                            suggestions.replaceChildren();
                             return;
                         }
                         if (lastController && typeof lastController.abort === 'function') lastController.abort();
@@ -1480,7 +1480,7 @@ $statusBadges = [
                         fetch(url, lastController ? { signal: lastController.signal } : undefined)
                           .then(function(r){ return r.json(); })
                           .then(function(data){
-                              suggestions.innerHTML = '';
+                              suggestions.replaceChildren();
                               if (!Array.isArray(data)) return;
                               data.forEach(function(org){
                                   var item = document.createElement('a');
@@ -1490,7 +1490,7 @@ $statusBadges = [
                                   item.addEventListener('click', function(ev){
                                       ev.preventDefault();
                                       input.value = item.textContent;
-                                      suggestions.innerHTML = '';
+                                      suggestions.replaceChildren();
                                   });
                                   suggestions.appendChild(item);
                               });
@@ -1823,11 +1823,11 @@ $statusBadges = [
                         <div class="row">
                             <div class="col-md-6 mb-4">
                                 <label for="add-password" class="form-label"><i class="bi bi-shield-lock me-1" style="color: #ef4444;"></i> Contraseña <span class="text-danger">*</span></label>
-                                <input type="password" class="form-control" id="add-password" name="password" required minlength="6" placeholder="Mínimo 6 caracteres">
+                                <input type="password" class="form-control" id="add-password" name="password" autocomplete="new-password" required minlength="6" placeholder="Mínimo 6 caracteres">
                             </div>
                             <div class="col-md-6 mb-4">
                                 <label for="add-password2" class="form-label"><i class="bi bi-shield-check me-1" style="color: #ef4444;"></i> Repetir <span class="text-danger">*</span></label>
-                                <input type="password" class="form-control" id="add-password2" name="password2" required minlength="6" placeholder="Repetir">
+                                <input type="password" class="form-control" id="add-password2" name="password2" autocomplete="new-password" required minlength="6" placeholder="Repetir">
                             </div>
                         </div>
                     </div>

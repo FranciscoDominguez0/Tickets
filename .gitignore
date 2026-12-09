@@ -14,7 +14,6 @@ Thumbs.db
 
 # PHP / composer
 /vendor/
-composer.lock
 
 # Uploads (user-generated)
 publico/uploads/*

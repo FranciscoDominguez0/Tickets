@@ -210,7 +210,7 @@
         
         const legendContainer = document.getElementById('line-chart-legend');
         if (legendContainer) {
-            legendContainer.innerHTML = '';
+            legendContainer.replaceChildren();
             legendContainer.style.cssText = 'display: flex; flex-wrap: wrap; justify-content: center; gap: 12px; margin-top: 18px; padding: 0 10px;';
             const datasets = currentChart.data.datasets;
             datasets.forEach((dataset, index) => {

@@ -451,7 +451,7 @@ document.addEventListener('DOMContentLoaded', function() {
                 </div>`;
         } else {
             if (alertEl) alertEl.classList.add('d-none');
-            sidebarList.innerHTML = '';
+            sidebarList.replaceChildren();
         }
         
         var currentIds = locations.map(l => l.staff_id);

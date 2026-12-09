@@ -1278,23 +1278,30 @@ body.dark-mode [style*="border: 1px solid #f1f5f9"] {
     border-color: #2a2a2a !important;
 }
 
-/* === SCROLLBAR (Webkit) === */
-body.dark-mode ::-webkit-scrollbar {
-    width: 6px;
-    height: 6px;
+/* === SCROLLBAR (estándar + fallback Webkit) === */
+body.dark-mode * {
+    scrollbar-width: thin;
+    scrollbar-color: #2e2e2e #0f0f0f;
 }
 
-body.dark-mode ::-webkit-scrollbar-track {
-    background: #0f0f0f;
-}
+@supports not (scrollbar-color: auto) {
+    body.dark-mode ::-webkit-scrollbar {
+        width: 6px;
+        height: 6px;
+    }
 
-body.dark-mode ::-webkit-scrollbar-thumb {
-    background: #2e2e2e;
-    border-radius: 6px;
-}
+    body.dark-mode ::-webkit-scrollbar-track {
+        background: #0f0f0f;
+    }
 
-body.dark-mode ::-webkit-scrollbar-thumb:hover {
-    background: #3a3a3a;
+    body.dark-mode ::-webkit-scrollbar-thumb {
+        background: #2e2e2e;
+        border-radius: 6px;
+    }
+
+    body.dark-mode ::-webkit-scrollbar-thumb:hover {
+        background: #3a3a3a;
+    }
 }
 
 /* === TICKET OVERVIEW DESKTOP (grid) === */

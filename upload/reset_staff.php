@@ -410,6 +410,7 @@ $bodyStyle = $loginBg !== '' ? ('background-image:url(' . html($loginBg) . ');')
                             type="password" 
                             id="password" 
                             name="password" 
+                            autocomplete="new-password"
                             placeholder="Nueva contraseña" 
                             required
                             style="padding-right: 40px;"
@@ -429,6 +430,7 @@ $bodyStyle = $loginBg !== '' ? ('background-image:url(' . html($loginBg) . ');')
                             type="password" 
                             id="password2" 
                             name="password2" 
+                            autocomplete="new-password"
                             placeholder="Confirmar contraseña" 
                             required
                             style="padding-right: 40px;"

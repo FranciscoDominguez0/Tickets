@@ -310,7 +310,7 @@ ob_start();
   }
   @media (max-width: 576px) {
       .compose-label { width: 100%; margin-bottom: 4px; font-size: 0.85rem; }
-      .compose-input, .select2-container { flex: 0 0 100% !important; width: 100% !important; min-width: 100% !important; }
+      .compose-input { flex: 0 0 100% !important; width: 100% !important; min-width: 100% !important; }
   }
   body.dark-mode .compose-label { color: #aaa; }
   .compose-input {
@@ -324,7 +324,7 @@ ob_start();
   }
   body.dark-mode .compose-input { color: #eee; }
   
-  /* Select2/Select styling reset for inline feel */
+  /* Select styling reset for inline feel */
   .compose-select {
       border: none;
       background: transparent;
@@ -519,89 +519,11 @@ ob_start();
             </form>
         </div>
    <link rel="stylesheet" href="css/vendor/summernote-lite.min.css">
-<link href="css/vendor/select2.min.css" rel="stylesheet" />
 <style>
-/* Select2 Custom Inline Styling */
-.select2-container {
-    flex: 1;
-    min-width: 0;
-}
-.select2-container--default .select2-selection--single {
-    border: none !important;
-    background: transparent !important;
-    height: auto !important;
-    padding: 0 !important;
-    outline: none !important;
-}
-.select2-container--default .select2-selection--single .select2-selection__rendered {
-    line-height: normal !important;
-    padding-left: 0 !important;
-    color: #1e293b !important;
-    font-size: 0.95rem;
-}
-body.dark-mode .select2-container--default .select2-selection--single .select2-selection__rendered {
-    color: #eee !important;
-}
-.select2-container--default .select2-selection--single .select2-selection__arrow {
-    height: 100% !important;
-    right: 0 !important;
-}
-.select2-container--default .select2-selection--single .select2-selection__arrow b {
-    border-color: #888 transparent transparent transparent !important;
-    border-width: 5px 4px 0 4px !important;
-}
-body.dark-mode .select2-container--default .select2-selection--single .select2-selection__arrow b {
-    border-color: #ccc transparent transparent transparent !important;
-}
-.select2-dropdown {
-    border: 1px solid #e2e8f0 !important;
-    border-radius: 8px !important;
-    box-shadow: 0 10px 25px rgba(0,0,0,0.1) !important;
-    overflow: hidden;
-    padding: 4px 0;
-}
-body.dark-mode .select2-dropdown {
-    background-color: #000000 !important;
-    border-color: #444 !important;
-}
-.select2-container--default .select2-results__option {
-    padding: 8px 16px !important;
-    font-size: 0.9rem;
-    transition: background 0.1s;
-}
-.select2-container--default .select2-results__option--highlighted.select2-results__option--selectable {
-    background-color: #eff6ff !important;
-    color: #1d4ed8 !important;
-}
-body.dark-mode .select2-container--default .select2-results__option--highlighted.select2-results__option--selectable {
-    background-color: #3b82f6 !important;
-    color: #fff !important;
-}
-.select2-container--default .select2-results__option[aria-selected=true] {
-    background-color: #f8fafc !important;
-    color: #1e293b !important;
-    font-weight: 600;
-}
-body.dark-mode .select2-container--default .select2-results__option[aria-selected=true] {
-    background-color: #000000 !important;
-    color: #eee !important;
-}
-.select2-search--dropdown .select2-search__field {
-    border: 1px solid #cbd5e1 !important;
-    border-radius: 6px !important;
-    padding: 6px 10px !important;
-    outline: none !important;
-}
-body.dark-mode .select2-search--dropdown .select2-search__field {
-    background: #000000 !important;
-    border-color: #444 !important;
-    color: #eee !important;
-}
 </style>
 <script src="js/vendor/jquery-3.6.0.min.js"></script>
 <script src="js/vendor/summernote-lite.min.js"></script>
 <script src="js/vendor/summernote-es-ES.min.js"></script>
-<script src="js/vendor/select2.min.js"></script>
 <script>
   (function(){
     // --- UI Loading ---
@@ -620,16 +542,6 @@ body.dark-mode .select2-search--dropdown .select2-search__field {
         });
       }
     } catch (e) {}
-
-    // Init Select2
-    if (typeof window.jQuery !== 'undefined') {
-        jQuery(function() {
-            jQuery('.compose-select').select2({
-                minimumResultsForSearch: 5,
-                width: '100%'
-            });
-        });
-    }
 
     // Estilo dark mode para textarea simple
     if(document.body.classList.contains('dark-mode')) {

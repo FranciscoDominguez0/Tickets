@@ -193,7 +193,7 @@ ob_start();
         if (!input || !hid || !results) return;
 
         var lastReq = 0;
-        var hideResults = function(){ results.style.display = 'none'; results.innerHTML = ''; };
+        var hideResults = function(){ results.style.display = 'none'; results.replaceChildren(); };
         var showResults = function(){ results.style.display = 'block'; };
 
         var esc = function(s){
@@ -227,7 +227,7 @@ ob_start();
               if (myReq !== lastReq) return;
               var items = (data && data.items) ? data.items : [];
               if (!items.length) { hideResults(); return; }
-              results.innerHTML = '';
+              results.replaceChildren();
               items.forEach(function(it){
                 var a = document.createElement('button');
                 a.type = 'button';

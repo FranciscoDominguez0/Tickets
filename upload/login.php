@@ -247,6 +247,7 @@ if ($isPortalDarkModeEnabled) {
                                     type="password" 
                                     id="password" 
                                     name="password" 
+                                    autocomplete="current-password"
                                     placeholder="Contraseña"
                                     required
                                     style="padding-right: 40px; width: 100%; box-sizing: border-box;"

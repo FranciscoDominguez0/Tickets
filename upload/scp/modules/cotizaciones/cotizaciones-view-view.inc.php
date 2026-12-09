@@ -383,7 +383,7 @@ document.addEventListener('DOMContentLoaded', function() {
     }
 
     function updateList() {
-        if (list) list.innerHTML = '';
+        if (list) list.replaceChildren();
         if (input && input.files.length) {
             var file = input.files[0];
             var ext = file.name.split('.').pop().toLowerCase();
@@ -515,7 +515,7 @@ document.addEventListener('DOMContentLoaded', function() {
     }
 }
 </style>
-<script src="https://cdnjs.cloudflare.com/ajax/libs/mammoth/1.6.0/mammoth.browser.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/mammoth/1.6.0/mammoth.browser.min.js" integrity="sha384-nFoSjZIoH3CCp8W639jJyQkuPHinJ2NHe7on1xvlUA7SuGfJAfvMldrsoAVm6ECz" crossorigin="anonymous" referrerpolicy="no-referrer"></script>
 <script>
 document.addEventListener('DOMContentLoaded', function() {
     // Image Preview Logic
@@ -550,7 +550,7 @@ document.addEventListener('DOMContentLoaded', function() {
             if (activeUrl === url && previewContainer.style.display === 'block') return;
 
             activeUrl = url;
-            previewContainer.innerHTML = '';
+            previewContainer.replaceChildren();
             previewContainer.appendChild(closeBtn);
             previewContainer.style.display = 'block';
             
@@ -582,7 +582,7 @@ document.addEventListener('DOMContentLoaded', function() {
                     })
                     .then(function(result) {
                         if (activeUrl !== url || !result) return;
-                        previewContainer.innerHTML = '';
+                        previewContainer.replaceChildren();
                         previewContainer.appendChild(closeBtn);
                         var content = document.createElement('div');
                         content.className = 'preview-content-docx';
@@ -591,7 +591,7 @@ document.addEventListener('DOMContentLoaded', function() {
                     })
                     .catch(function(err) {
                         if (activeUrl !== url) return;
-                        previewContainer.innerHTML = '';
+                        previewContainer.replaceChildren();
                         previewContainer.appendChild(closeBtn);
                         var error = document.createElement('div');
                         error.className = 'preview-error';
@@ -615,7 +615,7 @@ document.addEventListener('DOMContentLoaded', function() {
             if (isMobile) return;
             hideTimeout = setTimeout(function() {
                 previewContainer.style.display = 'none';
-                previewContainer.innerHTML = '';
+                previewContainer.replaceChildren();
                 previewContainer.appendChild(closeBtn);
                 previewContainer.style.maxWidth = '400px';
                 previewContainer.style.width = '';

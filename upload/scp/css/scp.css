@@ -1736,19 +1736,25 @@ body.superadmin .superadmin-theme-toggle:hover .superadmin-theme-toggle-icon {
     overflow-x: hidden;
 }
 
-/* Scrollbar personalizada para notificaciones */
-.scp-notif-items-scroll::-webkit-scrollbar {
-    width: 6px;
+/* Scrollbar personalizada para notificaciones (estándar + fallback Webkit) */
+.scp-notif-items-scroll {
+    scrollbar-width: thin;
+    scrollbar-color: rgba(100, 116, 139, 0.4) transparent;
 }
-.scp-notif-items-scroll::-webkit-scrollbar-track {
-    background: transparent;
-}
-.scp-notif-items-scroll::-webkit-scrollbar-thumb {
-    background: rgba(100, 116, 139, 0.2);
-    border-radius: 10px;
-}
-.scp-notif-items-scroll::-webkit-scrollbar-thumb:hover {
-    background: rgba(100, 116, 139, 0.4);
+@supports not (scrollbar-color: auto) {
+    .scp-notif-items-scroll::-webkit-scrollbar {
+        width: 6px;
+    }
+    .scp-notif-items-scroll::-webkit-scrollbar-track {
+        background: transparent;
+    }
+    .scp-notif-items-scroll::-webkit-scrollbar-thumb {
+        background: rgba(100, 116, 139, 0.2);
+        border-radius: 10px;
+    }
+    .scp-notif-items-scroll::-webkit-scrollbar-thumb:hover {
+        background: rgba(100, 116, 139, 0.4);
+    }
 }
 
 .scp-notif-head {

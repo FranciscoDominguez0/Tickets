@@ -89,7 +89,7 @@
         if (!sidebarFlyout) return;
         sidebarFlyout.classList.remove('open');
         sidebarFlyout.setAttribute('aria-hidden', 'true');
-        sidebarFlyout.innerHTML = '';
+        sidebarFlyout.replaceChildren();
         delete sidebarFlyout.dataset.owner;
     }
 

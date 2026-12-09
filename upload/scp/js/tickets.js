@@ -337,7 +337,7 @@ function initTicketsJS() {
                 img.style.cssText = 'max-width:100%; max-height:220px; border-radius:12px; border:1px solid #e2e8f0; object-fit:contain; background:#f8fafc; display:block; opacity:0; transition:opacity 0.2s;';
                 img.alt = 'adjunto';
                 img.onload = function () {
-                  wrapper.innerHTML = '';
+                  wrapper.replaceChildren();
                   wrapper.appendChild(img);
                   img.style.opacity = '1';
                 };
@@ -866,7 +866,7 @@ function initTicketsJS() {
     var searchInput = document.getElementById('ticketSearchInput');
     if (searchInput) {
       searchInput.addEventListener('keydown', function (e) {
-        if (e.key === 'Enter') {
+        if (e.key === 'Enter' && !e.isComposing && e.keyCode !== 229) {
           e.preventDefault();
           applyTicketSearch();
         }
@@ -1039,7 +1039,7 @@ function initTicketsJS() {
       var list = document.getElementById('attach-list');
       if (input && list) {
         input.value = '';
-        list.innerHTML = '';
+        list.replaceChildren();
       }
     });
   }

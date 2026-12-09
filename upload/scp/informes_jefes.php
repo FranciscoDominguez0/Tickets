@@ -289,7 +289,7 @@ ob_start();
         var prev = document.getElementById('attPreview');
         if (att && prev) {
             att.addEventListener('change', function() {
-                prev.innerHTML = '';
+                prev.replaceChildren();
                 Array.from(att.files || []).forEach(function(f) {
                     var chip = document.createElement('span');
                     chip.className = 'obr-att-chip';

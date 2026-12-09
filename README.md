@@ -1,273 +1,97 @@
-# 📋 SISTEMA DE TICKETS - GUÍA RÁPIDA
+# Sistema de Tickets
 
-## 🚀 INICIO RÁPIDO
+Helpdesk multi-tenant (multi-empresa) en PHP 8 procedural + MySQL, con Bootstrap 5,
+jQuery, Summernote y Dompdf/PhpSpreadsheet vía Composer. No usa framework.
 
-### 1. CONFIGURACIÓN DE BASE DE DATOS
+Para el mapa de módulos, convenciones de código y variables globales disponibles en
+cada módulo, consulta [`AGENTS.md`](AGENTS.md).
 
-**Credenciales:**
-- Host: `localhost`
-- Puerto: `33065`
-- Usuario: `root`
-- Contraseña: `12345678`
-- Base de datos: `tickets_db`
+## Requisitos
 
-### 2. ESTRUCTURA DE CARPETAS
+- PHP 8.2 con `mysqli`, `gd`, `zip`, `curl`, `openssl`
+- MySQL 8.0 / MariaDB
+- Composer
+- Apache con `mod_rewrite` (o el contenedor Docker incluido)
 
-```
-C:\Users\domin\sistema-tickets\
-├── config.php              ← Configuración principal
-│
-├── cliente/
-│   ├── login.php           ← Login de cliente
-│   ├── registrar.php       ← Registro de cliente
-│   ├── index.php           ← Dashboard cliente
-│   └── logout.php          ← Cerrar sesión
-│
-├── agente/
-│   ├── login.php           ← Login de agente
-│   ├── index.php           ← Dashboard agente
-│   └── logout.php          ← Cerrar sesión
-│
-├── includes/
-│   ├── Auth.php            ← Clase de autenticación
-│   ├── Database.php        ← Clase de conexión BD
-│   └── helpers.php         ← Funciones auxiliares
-│
-└── publico/
-    └── css/
-        └── login.css       ← Estilos login
+## Configuración
+
+La configuración se toma de variables de entorno. Copia el ejemplo y completa los valores:
+
+```bash
+cp .env.example .env
 ```
 
----
+| Variable | Descripción |
+|----------|-------------|
+| `DB_HOST`, `DB_PORT`, `DB_USER`, `DB_PASS`, `DB_NAME` | Conexión MySQL |
+| `APP_NAME` | Nombre mostrado en la interfaz |
+| `SECRET_KEY` | Clave para tokens HMAC y firmas (32–64 caracteres aleatorios) |
+| `RESEND_API_KEY`, `RESEND_FROM` | Envío de correo vía API de Resend |
+| `SMTP_*`, `MAIL_FROM*` | SMTP de emergencia |
+| `VAPID_PUBLIC_KEY`, `VAPID_PRIVATE_KEY`, `VAPID_SUBJECT` | Web Push (PWA) |
+| `RESTORE_PANEL_TOKEN` | Token del panel de restauración de backups (opcional) |
+| `ERROR_NOTIFY_EMAIL` | Email que recibe alertas de errores críticos |
 
-## 👥 USUARIOS DE PRUEBA
+`.env` está ignorado por Git. Nunca subas secretos al repositorio.
 
-### CLIENTES
+## Estructura
 
-| Email | Contraseña | Nombre |
-|-------|-----------|--------|
-| cliente@example.com | cliente123 | Juan Cliente |
-| soporte@example.com | cliente123 | María Usuario |
-| gerente@example.com | cliente123 | Carlos Manager |
-
-**Para registrar un nuevo cliente:** `cliente/registrar.php`
-
-### AGENTES
-
-| Usuario | Contraseña | Nombre | Rol |
-|---------|-----------|--------|-----|
-| admin | admin123 | Admin System | admin |
-| soporte1 | admin123 | Juan Soporte | agent |
-| soporte2 | admin123 | María Ventas | agent |
-| supervisor | admin123 | Luis Supervisor | supervisor |
-
----
-
-## 🔐 FLUJO DE LOGIN Y REGISTRO
-
-### CLIENTE
-
-1. **Registrarse:** `/cliente/registrar.php`
-   - Nombre, Apellido, Email, Empresa (opcional), Teléfono (opcional)
-   - Contraseña (mín. 6 caracteres)
-   - Validación CSRF + Email único
-
-2. **Login:** `/cliente/login.php`
-   - Email + Contraseña
-   - Validación bcrypt
-   - Redirige a `/cliente/index.php`
-
-3. **Dashboard:** `/cliente/index.php`
-   - Requiere estar logueado como cliente
-   - Opciones: Crear Ticket, Mis Tickets, Mi Perfil
-   - Botón Cerrar Sesión
-
-### AGENTE
-
-1. **Login:** `/agente/login.php`
-   - Usuario + Contraseña
-   - Validación bcrypt
-   - Redirige a `/agente/index.php`
-
-2. **Dashboard:** `/agente/index.php`
-   - Requiere estar logueado como agente
-   - Estadísticas: Total, Abiertos, Asignados
-   - Opciones: Mis Tickets, Todos los Tickets, Mi Perfil
-   - Botón Cerrar Sesión
-
----
-
-## 🔑 CONFIGURACIÓN
-
-### config.php
-
-```php
-// Puerto MySQL
-define('DB_PORT', '33065');
-
-// Usuario y contraseña
-define('DB_USER', 'root');
-define('DB_PASS', '12345678');
-
-// Seguridad
-define('CSRF_TIMEOUT', 3600);      // 1 hora
-define('SESSION_LIFETIME', 86400);  // 24 horas
+```
+config.php              Configuración, sesión, autoload y error handler
+index.php               Redirige al login o al portal correspondiente
+includes/               Auth, Database, helpers, Mailer, Logger, ErrorHandler
+upload/                 Portal actual (cliente y agente)
+  tickets.php           Portal del cliente
+  scp/                  Panel del agente (router en scp/index.php)
+publico/                CSS, imágenes y audio públicos
+firmas/                 Firmas de usuarios (escritura)
+storage/logs/           Logs del sistema (escritura)
+scripts/                Tareas de mantenimiento (ej. billing_daily.php)
+vendor/                 Dependencias de Composer (ignorado por Git)
 ```
 
-### Cambiar valores en PRODUCCIÓN
+Portales legado `cliente/` y `agente/` conviven con `upload/`, pero el desarrollo
+se hace en `upload/`.
 
-```php
-define('SECRET_KEY', 'algo-muy-largo-y-aleatorio');
-define('APP_URL', 'https://tudominio.com');
+## Ejecución local
+
+Con Apache apuntando a la raíz del proyecto:
+
+```
+http://localhost/sistema-tickets/
 ```
 
----
+O con Docker:
 
-## 🛡️ SEGURIDAD
-
-### CSRF Token
-- Generado automáticamente en sesión
-- Validado en cada POST
-- Rotado después de cada acción
-
-### Contraseñas
-- Hash bcrypt con cost 10
-- Validación: `password_verify()`
-- Nunca en plaintext en BD
-
-### SQL Injection
-- Prepared statements en todas las queries
-- Bind parameters automático
-- Escape de caracteres especiales
-
-### XSS Prevention
-- `htmlspecialchars()` en todo output
-- Helper `html()` para escapar
-- CSRF tokens en formularios
-
-### Session Management
-- Sesiones en BD (tabla sessions)
-- Timeout automático (24 horas)
-- Validación de estado activo
-
----
-
-## 📝 ARCHIVOS PRINCIPALES
-
-### config.php
-Centraliza toda la configuración (BD, app, seguridad)
-
-### Auth.php
-```php
-Auth::hash($password)              // Hash bcrypt
-Auth::verify($password, $hash)     // Verificar
-Auth::loginUser($email, $password) // Login cliente
-Auth::loginStaff($user, $pass)     // Login agente
-Auth::validateCSRF($token)         // Validar CSRF
+```bash
+docker compose up -d --build
 ```
 
-### Database.php
-```php
-Database::getInstance()    // Instancia única
-$db->prepare($sql)         // Preparar
-$db->query($sql, $params)  // Ejecutar query
-$db->fetchOne()            // Un registro
-$db->fetchAll()            // Múltiples
-$db->lastInsertId()        // Último ID
+El `compose.yaml` monta el código en solo lectura y deja escribibles únicamente
+adjuntos, logos, firmas y logs. La base de datos no se expone fuera de localhost.
+
+## Verificación
+
+No hay suite de pruebas todavía. Lo disponible:
+
+```bash
+php scripts/lint.php            # php -l sobre todos los .php (sin vendor/)
+composer validate --no-check-publish
 ```
 
-### helpers.php
-```php
-requireLogin('cliente|agente')  // Proteger página
-validateCSRF()                  // Validar CSRF
-html($text)                     // Escapar output
-getCurrentUser()                // Usuario actual
-isValidEmail($email)            // Validar email
-```
+El workflow `.github/workflows/php-lint.yml` ejecuta el lint en cada push/PR.
+Para probar la aplicación manualmente:
 
----
+- Portal cliente: `upload/tickets.php`
+- Panel agente: `upload/scp/tickets.php`
+- Filtros: `?filter=open|closed|mine|unassigned`
+- AJAX: `?action=user_search&q=test`, `?action=ticket_preview&id=X`
 
-## 🧪 TESTING
+## Seguridad
 
-### Test 1: Registro Cliente
-```
-1. Ir a: cliente/registrar.php
-2. Llenar formulario
-3. Verificar email no exista
-4. Verificar contraseñas coincidan
-5. Verificar hash en BD (bcrypt)
-```
-
-### Test 2: Login Cliente
-```
-1. Ir a: cliente/login.php
-2. Ingresar cliente@example.com / cliente123
-3. Verificar redirección a cliente/index.php
-4. Verificar $_SESSION['user_id'] establecida
-```
-
-### Test 3: Login Agente
-```
-1. Ir a: agente/login.php
-2. Ingresar admin / admin123
-3. Verificar redirección a agente/index.php
-4. Verificar $_SESSION['staff_id'] establecida
-```
-
-### Test 4: Protección de Páginas
-```
-1. Sin login, ir a cliente/index.php → redirect a login
-2. Sin login, ir a agente/index.php → redirect a login
-3. Cliente logueado, ir a agente/index.php → error
-4. Agente logueado, ir a cliente/index.php → error
-```
-
-### Test 5: CSRF Protection
-```
-1. Modificar CSRF token en formulario
-2. Intentar POST → debe fallar
-3. Token debe ser único por sesión
-```
-
-### Test 6: Logout
-```
-1. Logueado, click en "Cerrar Sesión"
-2. Session debe destruirse
-3. Redirect a login.php
-4. Al intentar acceder a dashboard → redirect a login
-```
-
----
-
-## ⚙️ PRÓXIMAS PÁGINAS A DESARROLLAR
-
-- [ ] cliente/crear-ticket.php
-- [ ] cliente/mis-tickets.php
-- [ ] cliente/ver-ticket.php
-- [ ] agente/mis-tickets.php
-- [ ] agente/todos-tickets.php
-- [ ] agente/ver-ticket.php
-- [ ] Ambos: perfil.php
-
----
-
-## 📞 SOPORTE
-
-**Problemas comunes:**
-
-1. **Error de conexión a BD**
-   → Verificar puerto 33065 en config.php
-
-2. **CSRF token inválido**
-   → Verificar que csrfField() esté en formulario
-
-3. **Usuario no redirige a dashboard**
-   → Verificar $SESSION se crea en Auth::login*()
-
-4. **Página protected muestra error**
-   → Usar requireLogin('cliente') o requireLogin('agente')
-
----
-
-**Última actualización:** Enero 26, 2025
-**Versión:** 1.0
+- Contraseñas con bcrypt (cost 10), CSRF en formularios, rate-limit de login y
+  fingerprint de sesión (`includes/Auth.php`).
+- Salida escapada con `html()`; usa prepared statements para SQL.
+- Cabeceras CSP/HSTS/X-Frame-Options y bloqueo de directorios internos en `.htaccess`.
+- Los directorios de subida tienen PHP deshabilitado (`tickets-security.conf`).
+- Mantén `APP_DEBUG` en `false` en producción.

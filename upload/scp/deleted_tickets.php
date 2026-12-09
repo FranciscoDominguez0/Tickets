@@ -520,10 +520,12 @@ body.dark-mode {
 .ticket-link:hover { background: #eff6ff; color: #1e40af !important; text-decoration: none !important; }
 body.dark-mode .ticket-link:hover { background: #1e3a8a; color: #3b82f6 !important; }
 
-#threadBodyWrap { max-height: 550px; overflow-y: auto; padding-right: 12px; }
-#threadBodyWrap::-webkit-scrollbar { width: 6px; }
-#threadBodyWrap::-webkit-scrollbar-thumb { background: var(--del-card-border); border-radius: 10px; }
-#threadBodyWrap::-webkit-scrollbar-thumb:hover { background: var(--del-text-muted); }
+#threadBodyWrap { max-height: 550px; overflow-y: auto; padding-right: 12px; scrollbar-width: thin; scrollbar-color: var(--del-card-border) transparent; }
+@supports not (scrollbar-color: auto) {
+    #threadBodyWrap::-webkit-scrollbar { width: 6px; }
+    #threadBodyWrap::-webkit-scrollbar-thumb { background: var(--del-card-border); border-radius: 10px; }
+    #threadBodyWrap::-webkit-scrollbar-thumb:hover { background: var(--del-text-muted); }
+}
 
 /* ── Badges ── */
 .badge-del-status {

@@ -238,7 +238,6 @@
             return t === '' || t === 'text/javascript' || t === 'application/javascript' || t === 'module';
         });
         scripts.forEach(function (old) {
-            var code = old.textContent || '';
             var pendingReady = [];
             var origAdd = document.addEventListener;
             document.addEventListener = function (type, fn) {
@@ -249,7 +248,13 @@
                 return origAdd.call(document, type, fn);
             };
             try {
-                (0, eval)(code);
+                // Ejecutar como <script> real en vez de eval(): no requiere 'unsafe-eval'.
+                var s = document.createElement('script');
+                [].forEach.call(old.attributes, function (attr) {
+                    try { s.setAttribute(attr.name, attr.value); } catch (e) {}
+                });
+                s.textContent = old.textContent || '';
+                old.parentNode.replaceChild(s, old);
             } catch (e) {
                 try { console.warn('Error ejecutando script del contenido:', e); } catch (e2) {}
             } finally {

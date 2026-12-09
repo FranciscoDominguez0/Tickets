@@ -40,9 +40,11 @@ ErrorDocument 503 /upload/error.php
     # Protege contra Clickjacking evitando que el sitio sea incrustado en iframes maliciosos.
     Header always set X-Frame-Options "SAMEORIGIN"
 
-    # 5. Content-Security-Policy (CSP) Básico y Seguro
-    # NOTA: En tu código veo que usas CDNs (jsdelivr, jquery) e imágenes/audios externos (Pixabay).
-    Header always set Content-Security-Policy "default-src 'self'; script-src 'self' 'unsafe-inline' 'unsafe-eval' https://code.jquery.com https://cdn.jsdelivr.net https://unpkg.com https://cdnjs.cloudflare.com https://static.cloudflareinsights.com; style-src 'self' 'unsafe-inline' https://cdn.jsdelivr.net https://fonts.googleapis.com https://unpkg.com https://cdnjs.cloudflare.com; img-src 'self' data: https: https://*.tile.openstreetmap.org https://unpkg.com; font-src 'self' https://fonts.gstatic.com https://cdn.jsdelivr.net https://cdnjs.cloudflare.com; media-src 'self' https://cdn.pixabay.com https://www.youtube.com; frame-src 'self' https://www.youtube.com https://www.youtube-nocookie.com; connect-src 'self' https://cdn.jsdelivr.net https://*.tile.openstreetmap.org https://photon.komoot.io https://nominatim.openstreetmap.org"
+    # 5. Content-Security-Policy (CSP)
+    # NOTA: se usan CDNs (jsdelivr, unpkg, cdnjs) e imágenes/audios externos (Pixabay).
+    # 'unsafe-eval' ya no es necesario (select2 fue retirado). 'unsafe-inline' sigue siendo
+    # necesario mientras queden <script> inline y handlers onclick/onchange en el código.
+    Header always set Content-Security-Policy "default-src 'self'; script-src 'self' 'unsafe-inline' https://cdn.jsdelivr.net https://unpkg.com https://cdnjs.cloudflare.com; style-src 'self' 'unsafe-inline' https://cdn.jsdelivr.net https://fonts.googleapis.com https://unpkg.com https://cdnjs.cloudflare.com; img-src 'self' data: https: https://*.tile.openstreetmap.org https://unpkg.com; font-src 'self' https://fonts.gstatic.com https://cdn.jsdelivr.net https://cdnjs.cloudflare.com; media-src 'self' https://cdn.pixabay.com https://www.youtube.com; frame-src 'self' https://www.youtube.com https://www.youtube-nocookie.com; connect-src 'self' https://cdn.jsdelivr.net https://*.tile.openstreetmap.org https://photon.komoot.io https://nominatim.openstreetmap.org; object-src 'none'; base-uri 'self'; form-action 'self'; frame-ancestors 'self'"
 </IfModule>
 
 # ── Caché de assets estáticos (1 año) ──────────────────────────────────────────

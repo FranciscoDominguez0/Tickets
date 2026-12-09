@@ -2772,7 +2772,7 @@ function humanSize($bytes) {
         }
 
         function updateList() {
-            list.innerHTML = '';
+            list.replaceChildren();
             var maxMb = <?php echo (int)($ticketMaxFileMb ?? 10); ?>;
             var maxSize = maxMb * 1024 * 1024;
             var tooLarge = [];
@@ -3203,7 +3203,7 @@ function humanSize($bytes) {
         }
         if (videoUrlEl) {
             videoUrlEl.addEventListener('keydown', function (e) {
-                if (e.key === 'Enter') {
+                if (e.key === 'Enter' && !e.isComposing && e.keyCode !== 229) {
                     e.preventDefault();
                     videoConfirmEl && videoConfirmEl.click();
                 }
@@ -3211,7 +3211,7 @@ function humanSize($bytes) {
         }
         if (imageFileEl) {
             imageFileEl.addEventListener('keydown', function (e) {
-                if (e.key === 'Enter') {
+                if (e.key === 'Enter' && !e.isComposing && e.keyCode !== 229) {
                     e.preventDefault();
                     imageConfirmEl && imageConfirmEl.click();
                 }
@@ -3219,7 +3219,7 @@ function humanSize($bytes) {
         }
         if (imageUrlEl) {
             imageUrlEl.addEventListener('keydown', function (e) {
-                if (e.key === 'Enter') {
+                if (e.key === 'Enter' && !e.isComposing && e.keyCode !== 229) {
                     e.preventDefault();
                     imageConfirmEl && imageConfirmEl.click();
                 }
@@ -3340,7 +3340,7 @@ function humanSize($bytes) {
         });
     });
 </script>
-<script src="https://cdnjs.cloudflare.com/ajax/libs/mammoth/1.6.0/mammoth.browser.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/mammoth/1.6.0/mammoth.browser.min.js" integrity="sha384-nFoSjZIoH3CCp8W639jJyQkuPHinJ2NHe7on1xvlUA7SuGfJAfvMldrsoAVm6ECz" crossorigin="anonymous" referrerpolicy="no-referrer"></script>
 <script>
     // Image Preview Logic
     (function() {
@@ -3374,7 +3374,7 @@ function humanSize($bytes) {
             if (activeUrl === url && previewContainer.style.display === 'block') return;
 
             activeUrl = url;
-            previewContainer.innerHTML = '';
+            previewContainer.replaceChildren();
             previewContainer.appendChild(closeBtn);
             previewContainer.style.display = 'block';
             
@@ -3406,7 +3406,7 @@ function humanSize($bytes) {
                     })
                     .then(function(result) {
                         if (activeUrl !== url || !result) return;
-                        previewContainer.innerHTML = '';
+                        previewContainer.replaceChildren();
                         previewContainer.appendChild(closeBtn);
                         var content = document.createElement('div');
                         content.className = 'preview-content-docx';
@@ -3415,7 +3415,7 @@ function humanSize($bytes) {
                     })
                     .catch(function(err) {
                         if (activeUrl !== url) return;
-                        previewContainer.innerHTML = '';
+                        previewContainer.replaceChildren();
                         previewContainer.appendChild(closeBtn);
                         var error = document.createElement('div');
                         error.className = 'preview-error';
@@ -3439,7 +3439,7 @@ function humanSize($bytes) {
             if (isMobile) return;
             hideTimeout = setTimeout(function() {
                 previewContainer.style.display = 'none';
-                previewContainer.innerHTML = '';
+                previewContainer.replaceChildren();
                 previewContainer.appendChild(closeBtn);
                 previewContainer.style.maxWidth = '400px';
                 previewContainer.style.width = '';

@@ -2154,7 +2154,7 @@ if ($blockNewIfSignaturePending) {
             }
 
             function updateList() {
-                list.innerHTML = '';
+                list.replaceChildren();
                 if (!input.files || input.files.length === 0) return;
                 for (var i = 0; i < input.files.length; i++) {
                     var f = input.files[i];
@@ -2225,7 +2225,7 @@ if ($blockNewIfSignaturePending) {
                             video.onloadedmetadata = function() {
                                 var t = document.getElementById('thumb-' + idx);
                                 if (t) {
-                                    t.innerHTML = '';
+                                    t.replaceChildren();
                                     t.appendChild(video);
                                 }
                             };
@@ -2802,7 +2802,7 @@ if ($blockNewIfSignaturePending) {
             }
             if (videoUrlEl) {
                 videoUrlEl.addEventListener('keydown', function (e) {
-                    if (e.key === 'Enter') {
+                    if (e.key === 'Enter' && !e.isComposing && e.keyCode !== 229) {
                         e.preventDefault();
                         videoConfirmEl && videoConfirmEl.click();
                     }
@@ -2810,7 +2810,7 @@ if ($blockNewIfSignaturePending) {
             }
             if (imageFileEl) {
                 imageFileEl.addEventListener('keydown', function (e) {
-                    if (e.key === 'Enter') {
+                    if (e.key === 'Enter' && !e.isComposing && e.keyCode !== 229) {
                         e.preventDefault();
                         imageConfirmEl && imageConfirmEl.click();
                     }
@@ -2818,7 +2818,7 @@ if ($blockNewIfSignaturePending) {
             }
             if (imageUrlEl) {
                 imageUrlEl.addEventListener('keydown', function (e) {
-                    if (e.key === 'Enter') {
+                    if (e.key === 'Enter' && !e.isComposing && e.keyCode !== 229) {
                         e.preventDefault();
                         imageConfirmEl && imageConfirmEl.click();
                     }

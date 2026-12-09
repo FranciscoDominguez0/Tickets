@@ -1157,7 +1157,7 @@ if ($mobileInitials === '') $mobileInitials = 'U';
             input.addEventListener('input', function(){
                 var query = (input.value || '').toString().trim();
                 if (query.length < 2) {
-                    suggestions.innerHTML = '';
+                    suggestions.replaceChildren();
                     return;
                 }
 
@@ -1170,7 +1170,7 @@ if ($mobileInitials === '') $mobileInitials = 'U';
                 fetch(url, lastController ? { signal: lastController.signal } : undefined)
                     .then(function(r){ return r.json(); })
                     .then(function(data){
-                        suggestions.innerHTML = '';
+                        suggestions.replaceChildren();
                         if (!Array.isArray(data)) return;
 
                         data.forEach(function(org){
@@ -1185,7 +1185,7 @@ if ($mobileInitials === '') $mobileInitials = 'U';
                                 if (orgIdInput) {
                                     orgIdInput.value = (org && org.id) ? String(org.id) : '';
                                 }
-                                suggestions.innerHTML = '';
+                                suggestions.replaceChildren();
                             });
                             suggestions.appendChild(item);
                         });
@@ -1199,7 +1199,7 @@ if ($mobileInitials === '') $mobileInitials = 'U';
 
             document.addEventListener('click', function(e){
                 if (e.target !== input && e.target !== suggestions && !suggestions.contains(e.target)) {
-                    suggestions.innerHTML = '';
+                    suggestions.replaceChildren();
                 }
             });
 
@@ -1208,7 +1208,7 @@ if ($mobileInitials === '') $mobileInitials = 'U';
                 assignModal.addEventListener('hidden.bs.modal', function(){
                     input.value = '';
                     clearOrgPick();
-                    suggestions.innerHTML = '';
+                    suggestions.replaceChildren();
                 });
             }
         } catch (e) {

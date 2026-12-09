@@ -226,7 +226,7 @@
                                 ['dateFromInput', 'dateToInput'].forEach(function (id) {
                                     var el = document.getElementById(id);
                                     if (el) el.addEventListener('keydown', function (e) {
-                                        if (e.key === 'Enter') {
+                                        if (e.key === 'Enter' && !e.isComposing && e.keyCode !== 229) {
                                             e.preventDefault();
                                             btn.click();
                                         }

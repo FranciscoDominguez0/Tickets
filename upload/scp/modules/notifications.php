@@ -60,13 +60,13 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
             <input type="hidden" name="csrf_token" value="<?php echo html($_SESSION['csrf_token'] ?? ''); ?>">
 
             <div class="form-check form-switch" style="margin-bottom: 14px;">
-                <input class="form-check-input" type="checkbox" role="switch" id="email_ticket_assigned" name="email_ticket_assigned" value="1" <?php echo $ticketEnabled ? 'checked' : ''; ?>>
+                <input class="form-check-input" type="checkbox" role="switch" switch id="email_ticket_assigned" name="email_ticket_assigned" value="1" <?php echo $ticketEnabled ? 'checked' : ''; ?>>
                 <label class="form-check-label" for="email_ticket_assigned"><strong>Correo al asignar tickets</strong></label>
                 <div class="text-muted" style="font-size: 0.9rem; margin-top: 4px;">Si está activo, recibirás un correo cuando se te asigne un ticket.</div>
             </div>
 
             <div class="form-check form-switch" style="margin-bottom: 14px;">
-                <input class="form-check-input" type="checkbox" role="switch" id="email_task_assigned" name="email_task_assigned" value="1" <?php echo $taskEnabled ? 'checked' : ''; ?>>
+                <input class="form-check-input" type="checkbox" role="switch" switch id="email_task_assigned" name="email_task_assigned" value="1" <?php echo $taskEnabled ? 'checked' : ''; ?>>
                 <label class="form-check-label" for="email_task_assigned"><strong>Correo al asignar tareas</strong></label>
                 <div class="text-muted" style="font-size: 0.9rem; margin-top: 4px;">Si está activo, recibirás un correo cuando se te asigne una tarea.</div>
             </div>

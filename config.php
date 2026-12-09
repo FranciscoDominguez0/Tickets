@@ -49,7 +49,7 @@ define('APP_NAME', get_env('APP_NAME', 'Sistema de Tickets'));
 define('TIMEZONE', 'America/Bogota');
 
 // APP_DEBUG: true = stack trace en pantalla (solo desarrollo) | false = página amigable + log
-define('APP_DEBUG', false);
+define('APP_DEBUG', true);
 
 // HIDE_URLS: true = oculta los parámetros de la URL usando un hash (#), false = URLs normales
 define('HIDE_URLS', false);
@@ -80,9 +80,11 @@ define('CSRF_TIMEOUT', 3600);
 define('SESSION_LIFETIME', 86400);
 
 // ── Web Push (PWA Notificaciones)
-define('VAPID_PUBLIC_KEY', get_env('VAPID_PUBLIC_KEY', 'BLm6QC8t7FWn4vSIj7oj6VLlUzxE1t7JoP_QVA4DaSIW6X7KUc7xTbcalGFgQ0a_SZ8pzR1EOifcfC8ZJFqy6-w'));
-define('VAPID_PRIVATE_KEY', get_env('VAPID_PRIVATE_KEY', 'BZpeLM9ff93nq7JEZyKkE9srYn2ANJ-lprrSpuzynac'));
-define('VAPID_SUBJECT', get_env('VAPID_SUBJECT', 'mailto:dominguezf225@gmail.com'));
+// Las claves VAPID deben venir SIEMPRE de .env (nunca hardcodear la privada aquí).
+// Genera un par con: npx web-push generate-vapid-keys
+define('VAPID_PUBLIC_KEY', get_env('VAPID_PUBLIC_KEY', ''));
+define('VAPID_PRIVATE_KEY', get_env('VAPID_PRIVATE_KEY', ''));
+define('VAPID_SUBJECT', get_env('VAPID_SUBJECT', ''));
 
 // ── Detección HTTPS (directo o detrás de Nginx Proxy Manager)
 $isSecure = (!empty($_SERVER['HTTPS']) && $_SERVER['HTTPS'] !== 'off')

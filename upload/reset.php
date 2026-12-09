@@ -227,7 +227,7 @@ if ($isPortalDarkModeEnabled) {
                             <div class="form-group">
                                 <label for="password">Nueva contraseña</label>
                                 <div style="position: relative;">
-                                    <input type="password" id="password" name="password" placeholder="Nueva contraseña"
+                                    <input type="password" id="password" name="password" autocomplete="new-password" placeholder="Nueva contraseña"
                                         required style="padding-right: 40px; width: 100%; box-sizing: border-box;">
                                     <button type="button" id="togglePasswordBtn1" tabindex="-1"
                                         style="position: absolute; right: 12px; top: 50%; transform: translateY(-50%); background: none; border: none; cursor: pointer; color: #64748b; padding: 0; display: flex; align-items: center; justify-content: center;">
@@ -244,7 +244,7 @@ if ($isPortalDarkModeEnabled) {
                             <div class="form-group">
                                 <label for="password2">Confirmar contraseña</label>
                                 <div style="position: relative;">
-                                    <input type="password" id="password2" name="password2"
+                                    <input type="password" id="password2" name="password2" autocomplete="new-password"
                                         placeholder="Confirmar contraseña" required
                                         style="padding-right: 40px; width: 100%; box-sizing: border-box;">
                                     <button type="button" id="togglePasswordBtn2" tabindex="-1"

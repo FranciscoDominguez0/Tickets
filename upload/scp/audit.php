@@ -598,12 +598,12 @@ echo renderModernPagination($page, $totalPages, $urlParams, 'p');
                     sanitize: false,
                     content: function() {
                         var b = el.getAttribute('data-pop-body') || '';
-                        try { b = decodeURIComponent(escape(window.atob(b))); } catch(e) { b = window.atob(b); }
+                        try { b = new TextDecoder('utf-8', { fatal: true }).decode(Uint8Array.from(window.atob(b), function(c){ return c.charCodeAt(0); })); } catch(e) { b = window.atob(b); }
                         return '<div style="white-space:pre-wrap; font-size:0.85rem;" class="log-pop-inner-body">' + b + '</div>';
                     },
                     title: function() {
                         var t = el.getAttribute('data-pop-title') || '';
-                        try { t = decodeURIComponent(escape(window.atob(t))); } catch(e) { t = window.atob(t); }
+                        try { t = new TextDecoder('utf-8', { fatal: true }).decode(Uint8Array.from(window.atob(t), function(c){ return c.charCodeAt(0); })); } catch(e) { t = window.atob(t); }
                         return '<div style="font-weight:bold; font-size:0.95rem;" class="log-pop-inner-title">' + t + '</div>';
                     }
                 });

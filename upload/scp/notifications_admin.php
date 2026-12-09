@@ -548,7 +548,7 @@ ob_start();
                                                             <i class="bi bi-ticket-detailed me-2" style="color: #ef4444;"></i>Nuevos Tickets
                                                         </div>
                                                         <div class="form-check form-switch m-0 notif-switch-mobile" style="padding-left: 0;">
-                                                            <input class="form-check-input ms-0 shadow-sm" type="checkbox" role="switch" name="email_ticket_assigned[<?php echo $agentSid; ?>]" value="1" <?php echo $a['ticket'] ? 'checked' : ''; ?> style="width: 2.8em; height: 1.4em; cursor: pointer;">
+                                                            <input class="form-check-input ms-0 shadow-sm" type="checkbox" role="switch" switch name="email_ticket_assigned[<?php echo $agentSid; ?>]" value="1" <?php echo $a['ticket'] ? 'checked' : ''; ?> style="width: 2.8em; height: 1.4em; cursor: pointer;">
                                                         </div>
                                                     </div>
 
@@ -557,7 +557,7 @@ ob_start();
                                                             <i class="bi bi-list-check me-2" style="color: #10b981;"></i>Nuevas Tareas
                                                         </div>
                                                         <div class="form-check form-switch m-0 notif-switch-mobile" style="padding-left: 0;">
-                                                            <input class="form-check-input ms-0 shadow-sm" type="checkbox" role="switch" name="email_task_assigned[<?php echo $agentSid; ?>]" value="1" <?php echo $a['task'] ? 'checked' : ''; ?> style="width: 2.8em; height: 1.4em; cursor: pointer;">
+                                                            <input class="form-check-input ms-0 shadow-sm" type="checkbox" role="switch" switch name="email_task_assigned[<?php echo $agentSid; ?>]" value="1" <?php echo $a['task'] ? 'checked' : ''; ?> style="width: 2.8em; height: 1.4em; cursor: pointer;">
                                                         </div>
                                                     </div>
                                                 </div>
@@ -585,12 +585,12 @@ ob_start();
                                         <td class="d-none d-md-table-cell align-middle" style="color: #64748b; font-weight: 500;"><?php echo html($a['email']); ?></td>
                                         <td class="d-none d-md-table-cell align-middle">
                                             <div class="form-check form-switch m-0 d-flex align-items-center gap-2 notif-switch-desktop">
-                                                <input class="form-check-input ms-0 shadow-sm" type="checkbox" role="switch" name="email_ticket_assigned[<?php echo $agentSid; ?>]" value="1" <?php echo $a['ticket'] ? 'checked' : ''; ?> style="width: 2.8em; height: 1.4em; cursor: pointer;">
+                                                <input class="form-check-input ms-0 shadow-sm" type="checkbox" role="switch" switch name="email_ticket_assigned[<?php echo $agentSid; ?>]" value="1" <?php echo $a['ticket'] ? 'checked' : ''; ?> style="width: 2.8em; height: 1.4em; cursor: pointer;">
                                             </div>
                                         </td>
                                         <td class="d-none d-md-table-cell align-middle">
                                             <div class="form-check form-switch m-0 d-flex align-items-center gap-2 notif-switch-desktop">
-                                                <input class="form-check-input ms-0 shadow-sm" type="checkbox" role="switch" name="email_task_assigned[<?php echo $agentSid; ?>]" value="1" <?php echo $a['task'] ? 'checked' : ''; ?> style="width: 2.8em; height: 1.4em; cursor: pointer;">
+                                                <input class="form-check-input ms-0 shadow-sm" type="checkbox" role="switch" switch name="email_task_assigned[<?php echo $agentSid; ?>]" value="1" <?php echo $a['task'] ? 'checked' : ''; ?> style="width: 2.8em; height: 1.4em; cursor: pointer;">
                                             </div>
                                         </td>
                                     </tr>

@@ -92,7 +92,7 @@
   input.addEventListener('input', function () {
     var query = (input.value || '').toString().trim();
     if (query.length < 2) {
-      suggestions.innerHTML = '';
+      suggestions.replaceChildren();
       return;
     }
 
@@ -105,7 +105,7 @@
     fetch(url, lastController ? { signal: lastController.signal } : undefined)
       .then(function (response) { return response.json(); })
       .then(function (data) {
-        suggestions.innerHTML = '';
+        suggestions.replaceChildren();
         if (!Array.isArray(data)) return;
         data.forEach(function (org) {
           var item = document.createElement('a');
@@ -115,7 +115,7 @@
           item.addEventListener('click', function (e) {
             e.preventDefault();
             input.value = item.textContent;
-            suggestions.innerHTML = '';
+            suggestions.replaceChildren();
           });
           suggestions.appendChild(item);
         });
